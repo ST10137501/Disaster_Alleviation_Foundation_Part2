@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Disaster Alleviation Foundation</h1>
+    <p class="lead">Together we can bring relief and hope to those affected by disasters.</p>
+</div>
+
+<hr />
+
+<div class="row text-center">
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 mb-4">
+            <h4>Report Incident</h4>
+            <p>If you witnessed a disaster, submit a report to alert relief teams.</p>
+            <a class="btn btn-danger" asp-controller="IncidentReports" asp-action="Create">Report Now</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 mb-4">
+            <h4>Donate Resources</h4>
+            <p>Contribute food, clothes, or medicine to support affected communities.</p>
+            <a class="btn btn-primary" asp-controller="Donations" asp-action="Create">Donate</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 mb-4">
+            <h4>Volunteer</h4>
+            <p>Join our network of volunteers and make a direct impact on relief efforts.</p>
+            <a class="btn btn-success" asp-controller="Volunteers" asp-action="Register">Join Us</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 mb-4">
+            <h4>View Reports</h4>
+            <p>Check incidents, donations, and volunteer contributions.</p>
+            <a class="btn btn-info" asp-controller="IncidentReports" asp-action="Index">View Reports</a>
+        </div>
+    </div>
+</div>
+

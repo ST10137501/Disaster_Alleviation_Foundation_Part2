@@ -1,0 +1,30 @@
+﻿@model IEnumerable<DisasterAlleviationApp.Models.Volunteer>
+@{
+    ViewData["Title"] = "Volunteers";
+}
+
+<h2>Registered Volunteers</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Volunteer</th>
+            <th>Email</th>
+            <th>Skills</th>
+            <th>Registered At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var volunteer in Model)
+        {
+            <tr>
+                <td>@volunteer.User?.FullName</td>
+                <td>@volunteer.User?.Email</td>
+                <td>@volunteer.Skills</td>
+                <td>@volunteer.RegisteredAt.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Register" class="btn btn-success">Register as Volunteer</a>

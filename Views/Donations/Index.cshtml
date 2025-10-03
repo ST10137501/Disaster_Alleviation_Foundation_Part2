@@ -1,0 +1,39 @@
+﻿@model IEnumerable<DisasterAlleviationApp.Models.Donation>
+@{
+    ViewData["Title"] = "Donations";
+}
+
+<h2>Donations</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Donor</th>
+            <th>Resource Type</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Donated At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var donation in Model)
+        {
+            <tr>
+                <td>@donation.Donor?.UserName</td>
+                <td>@donation.ResourceType</td>
+                <td>@donation.Quantity</td>
+                <td>@donation.Status</td>
+                <td>@donation.DonatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    @if (User.IsInRole("Admin") && donation.Status == "Pending")
+                    {
+                        <a asp-action="Approve" asp-route-id="@donation.Id" class="btn btn-sm btn-success">Approve</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-primary">Make a Donation</a>
